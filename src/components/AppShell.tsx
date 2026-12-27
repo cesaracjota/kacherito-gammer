@@ -22,7 +22,7 @@ function ShellContent({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 pt-16 lg:pt-[68px]">{children}</main>
       <Footer />
       <QuotePreviewModal
         open={quoteModalOpen}

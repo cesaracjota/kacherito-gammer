@@ -15,7 +15,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="border-t border-white/[0.07] bg-[#040508] pt-12 pb-24 lg:pb-10">
+    <footer className="border-t border-white/[0.07] bg-[#040508] pt-12 pb-36 lg:pb-10">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b border-white/[0.07]">
           <div className="md:col-span-5 space-y-4">
@@ -23,7 +23,7 @@ export function Footer() {
               <BrandLogoK className="w-9 h-9 rounded-lg" />
               <div>
                 <p className="font-display text-lg font-black uppercase tracking-tight text-white">
-                  KACHERITO <span className="text-[#FF2A4B]">GAMMER</span>
+                  KACHERITO <span className="text-[#E5B23A]">GAMMER</span>
                 </p>
                 <p className="text-[11px] font-bold text-slate-500">
                   Diamantes Free Fire · Arequipa y Todo el Perú
@@ -110,7 +110,7 @@ export function Footer() {
                   className="rounded-xl bg-[#0D1017] border border-white/[0.08] px-3.5 py-2.5"
                 >
                   <p className="font-display text-sm font-black text-white flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#FF2A4B]" />
+                    <span className="h-2 w-2 rounded-full bg-[#E5B23A]" />
                     {method.name}
                   </p>
                   <p className="text-[11px] text-slate-500 mt-0.5">
@@ -120,7 +120,7 @@ export function Footer() {
               ))}
             </div>
             <div className="rounded-xl bg-[#0D1017] border border-white/[0.08] p-3 flex items-center gap-2.5 text-xs font-medium text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-[#FF2A4B] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#E5B23A] shrink-0" />
               <span>
                 Recargas previa consulta y verificación de tu ID por WhatsApp.
                 Jamás pedimos contraseñas.

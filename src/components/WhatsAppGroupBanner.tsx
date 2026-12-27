@@ -51,7 +51,7 @@ export function WhatsAppGroupBanner() {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-2xl overflow-hidden bg-[#0D1017] border border-white/[0.09] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
           {/* Subtle architectural top accent bar */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-[#FF2A4B] via-emerald-500 to-[#FF2A4B]" />
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#E5B23A] via-emerald-500 to-[#E5B23A]" />
 
           <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content & Group Perks */}

@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/images/logo-k-red.jpg", type: "image/jpeg" }],
-    apple: [{ url: "/images/logo-k-red.jpg", type: "image/jpeg" }],
+    icon: [{ url: "/images/logo-k-gold.jpg", type: "image/jpeg" }],
+    apple: [{ url: "/images/logo-k-gold.jpg", type: "image/jpeg" }],
   },
   openGraph: {
     type: "website",
@@ -104,7 +104,7 @@ export default function RootLayout({
       lang="es-PE"
       className={`${montserrat.variable} ${outfit.variable} dark`}
     >
-      <body className="bg-[#06070A] text-slate-100 font-sans antialiased selection:bg-[#FF2A4B]/30 selection:text-white overflow-x-hidden">
+      <body className="bg-[#06070A] text-slate-100 font-sans antialiased selection:bg-[#E5B23A]/30 selection:text-white overflow-x-clip">
         <JsonLdSchema />
         <AppShell>{children}</AppShell>
       </body>

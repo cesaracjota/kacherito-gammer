@@ -41,14 +41,14 @@ export function EvoShowcaseSection() {
           <div className="relative z-10 p-6 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 space-y-5">
-                <span className="inline-flex items-center gap-2 font-display text-xs font-black uppercase tracking-widest text-[#FF2A4B]">
+                <span className="inline-flex items-center gap-2 font-display text-xs font-black uppercase tracking-widest text-[#E5B23A]">
                   <Flame className="w-4 h-4" />
                   Zona Evolutiva · Ruleta Mágica
                 </span>
 
                 <h1 className="font-display text-3xl sm:text-4xl font-black uppercase leading-[1.06] text-white">
                   &ldquo;CON{" "}
-                  <span className="text-[#FF2A4B]">KACHERITO GAMMER</span>{" "}
+                  <span className="text-[#E5B23A]">KACHERITO GAMMER</span>{" "}
                   RECARGAS Y TU EVOLUTIVA LA SACAS A LA PRIMERA&rdquo;
                 </h1>
 
@@ -63,7 +63,7 @@ export function EvoShowcaseSection() {
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div className="rounded-xl bg-[#0D1017]/95 border border-white/[0.08] p-3.5">
-                    <div className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase text-[#FF2A4B]">
+                    <div className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase text-[#E5B23A]">
                       <Crosshair className="w-4 h-4" /> Packs Exactos
                     </div>
                     <p className="text-[11px] font-medium text-slate-400 mt-1">
@@ -101,7 +101,7 @@ export function EvoShowcaseSection() {
                       )}
 
                       <div>
-                        <span className="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#FF2A4B]">
+                        <span className="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#E5B23A]">
                           {pack.unitLabel}
                         </span>
 

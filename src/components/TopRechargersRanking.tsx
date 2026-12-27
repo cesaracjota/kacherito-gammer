@@ -131,12 +131,12 @@ export function TopRechargersRanking() {
         {/* Header + Period Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
-            <span className="inline-flex items-center gap-2 font-display text-xs font-black uppercase tracking-[0.16em] text-[#FF2A4B] mb-2">
+            <span className="inline-flex items-center gap-2 font-display text-xs font-black uppercase tracking-[0.16em] text-[#E5B23A] mb-2">
               <Trophy className="w-4 h-4" /> Ranking Real · Sin Cuentas
               Ficticias
             </span>
             <h1 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">
-              Top <span className="text-[#FF2A4B]">Recargadores</span>
+              Top <span className="text-[#E5B23A]">Recargadores</span>
             </h1>
             <p className="mt-2 text-sm font-medium text-slate-400 max-w-2xl">
               Esta clasificación se genera automáticamente únicamente con las
@@ -155,7 +155,7 @@ export function TopRechargersRanking() {
                     onClick={() => setPeriod(tab.id)}
                     className={`px-3.5 py-2 rounded-lg font-display text-xs font-extrabold uppercase transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? "bg-[#FF2A4B] text-white"
+                        ? "bg-[#E5B23A] text-[#06070A]"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -182,7 +182,7 @@ export function TopRechargersRanking() {
         {/* REAL EMPTY STATE */}
         {rankedPlayers.length === 0 ? (
           <div className="rounded-2xl bg-[#0D1017] border border-white/[0.08] p-8 sm:p-14 text-center space-y-5">
-            <div className="mx-auto h-14 w-14 rounded-2xl bg-[#141824] border border-white/10 flex items-center justify-center text-[#FF2A4B]">
+            <div className="mx-auto h-14 w-14 rounded-2xl bg-[#141824] border border-white/10 flex items-center justify-center text-[#E5B23A]">
               <Trophy className="w-7 h-7" />
             </div>
             <div className="space-y-2 max-w-lg mx-auto">
@@ -226,7 +226,7 @@ export function TopRechargersRanking() {
                     key={`${period}-${player.playerName}`}
                     className={`rounded-2xl border p-6 flex flex-col justify-between space-y-5 ${
                       isFirst
-                        ? "bg-[#121622] border-[#FF2A4B]"
+                        ? "bg-[#121622] border-[#E5B23A]"
                         : "bg-[#0D1017] border-white/[0.08]"
                     }`}
                   >
@@ -234,7 +234,7 @@ export function TopRechargersRanking() {
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-display text-xs font-black uppercase ${
                           isFirst
-                            ? "bg-[#FF2A4B] text-white"
+                            ? "bg-[#E5B23A] text-[#06070A]"
                             : isSecond
                             ? "bg-slate-200 text-[#06070A]"
                             : "bg-slate-700 text-white"
@@ -257,7 +257,7 @@ export function TopRechargersRanking() {
                       <div
                         className={`h-13 w-13 rounded-xl flex items-center justify-center font-display text-lg font-black shrink-0 border ${
                           isFirst
-                            ? "bg-[#FF2A4B] text-white border-[#FF4260]"
+                            ? "bg-[#E5B23A] text-[#06070A] border-[#F2C552]"
                             : "bg-[#151926] text-white border-white/10"
                         }`}
                       >
@@ -315,7 +315,7 @@ export function TopRechargersRanking() {
                         <span className="font-display text-sm font-black text-slate-400 w-7 tabular-nums">
                           #{player.rank}
                         </span>
-                        <div className="h-8 w-8 rounded-lg bg-[#151926] border border-white/10 flex items-center justify-center font-display text-xs font-black text-[#FF2A4B] shrink-0">
+                        <div className="h-8 w-8 rounded-lg bg-[#151926] border border-white/10 flex items-center justify-center font-display text-xs font-black text-[#E5B23A] shrink-0">
                           {player.initials}
                         </div>
                         <div className="min-w-0">
@@ -342,12 +342,12 @@ export function TopRechargersRanking() {
             <div className="rounded-2xl bg-[#0D1017] border border-white/[0.08] overflow-hidden">
               <div className="px-5 py-3.5 border-b border-white/[0.07] flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-display text-xs font-black uppercase tracking-wider text-slate-400">
-                  <Clock className="w-3.5 h-3.5 text-[#FF2A4B]" />
+                  <Clock className="w-3.5 h-3.5 text-[#E5B23A]" />
                   Historial de compras registradas ({filteredPurchases.length})
                 </span>
                 <Link
                   href="/"
-                  className="text-xs font-bold text-[#FF2A4B] hover:text-[#FF4260]"
+                  className="text-xs font-bold text-[#E5B23A] hover:text-[#F2C552]"
                 >
                   + Nueva compra
                 </Link>

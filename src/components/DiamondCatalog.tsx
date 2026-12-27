@@ -209,7 +209,7 @@ export function DiamondCatalog() {
           </span>
         ) : (
           item.badgeText && (
-            <span className="absolute -top-2.5 right-3 rounded-md bg-[#FF2A4B] px-2.5 py-0.5 font-display text-[10px] font-black uppercase tracking-wide text-white z-10">
+            <span className="absolute -top-2.5 right-3 rounded-md bg-[#E5B23A] px-2.5 py-0.5 font-display text-[10px] font-black uppercase tracking-wide text-[#06070A] z-10">
               {item.badgeText}
             </span>
           )
@@ -232,7 +232,7 @@ export function DiamondCatalog() {
                 <h4 className="font-display text-base font-black text-white leading-tight">
                   {item.title}
                 </h4>
-                <span className="text-[11px] font-bold text-[#FF2A4B]">
+                <span className="text-[11px] font-bold text-[#E5B23A]">
                   {item.unitLabel}
                 </span>
               </div>
@@ -289,7 +289,7 @@ export function DiamondCatalog() {
                 handleAnimatedAdd(item.id);
               }}
               aria-label={`Comprar ${item.title}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF2A4B] hover:bg-[#FF4260] active:scale-95 text-white px-3 py-1.5 font-display text-[11px] font-extrabold uppercase tracking-wider transition-all cursor-pointer shrink-0 shadow-[0_4px_14px_rgba(255,42,75,0.3)]"
+              className="btn-buy-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-display text-[11px] font-black uppercase tracking-wider cursor-pointer shrink-0"
             >
               {justAdded ? (
                 <>
@@ -306,7 +306,7 @@ export function DiamondCatalog() {
           ) : (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#06070A] border border-[#FF2A4B] p-0.5"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#06070A] border border-[#E5B23A] p-0.5"
             >
               <button
                 type="button"
@@ -324,7 +324,7 @@ export function DiamondCatalog() {
                 disabled={reachedLimit}
                 onClick={() => handleAnimatedAdd(item.id)}
                 aria-label={`Sumar otro ${item.title}`}
-                className="h-7 w-7 rounded-md bg-[#FF2A4B] hover:bg-[#FF4260] active:scale-90 disabled:opacity-35 disabled:cursor-not-allowed text-white flex items-center justify-center transition-transform cursor-pointer"
+                className="h-7 w-7 rounded-md bg-[#E5B23A] hover:bg-[#F2C552] active:scale-90 disabled:opacity-35 disabled:cursor-not-allowed text-[#06070A] flex items-center justify-center transition-transform cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[3]" />
               </button>
@@ -338,9 +338,9 @@ export function DiamondCatalog() {
   return (
     <section className="py-2 pb-16">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* ROW 1: 4 Mode Selector Cards + Ranking Link */}
+        {/* ROW 1: 4 Mode Selector Cards (Clean 1-column vertical list on mobile, 2-col tablet, 4-col desktop) + Ranking Link */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
             {modeCards.map((card) => {
               const active = !normalizedQuery && mode === card.id;
               return (
@@ -351,29 +351,36 @@ export function DiamondCatalog() {
                     setMode(card.id);
                     setSearchQuery("");
                   }}
-                  className={`rounded-xl p-3.5 text-left flex items-center gap-3 transition-all active:scale-[0.98] cursor-pointer border ${
+                  className={`rounded-xl px-4 py-3.5 text-left flex items-center justify-between sm:justify-start gap-3 transition-all active:scale-[0.98] cursor-pointer border ${
                     active
-                      ? "bg-[#141824] border-[#FF2A4B] shadow-[0_6px_22px_rgba(255,42,75,0.18)]"
+                      ? "bg-[#141824] border-[#E5B23A] shadow-[0_6px_22px_rgba(229,178,58,0.16)]"
                       : "bg-[#0D1017] border-white/[0.08] hover:border-white/20 hover:bg-[#111520]"
                   }`}
                 >
-                  <div
-                    className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 ${
-                      active
-                        ? "bg-[#FF2A4B] text-white"
-                        : "bg-[#161B28] text-slate-400"
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 ${
+                        active
+                          ? "bg-[#E5B23A] text-[#06070A]"
+                          : "bg-[#161B28] text-slate-400"
+                      }`}
+                    >
+                      <card.icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display text-xs sm:text-[13px] font-extrabold uppercase tracking-tight text-white leading-tight">
+                        {card.title}
+                      </p>
+                      <p className="text-[11px] font-medium text-slate-400 mt-0.5">
+                        {card.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight
+                    className={`w-4 h-4 shrink-0 sm:hidden ${
+                      active ? "text-[#E5B23A]" : "text-slate-600"
                     }`}
-                  >
-                    <card.icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-display text-xs font-extrabold uppercase tracking-tight text-white leading-tight truncate">
-                      {card.title}
-                    </p>
-                    <p className="text-[11px] font-medium text-slate-400 mt-0.5 truncate">
-                      {card.subtitle}
-                    </p>
-                  </div>
+                  />
                 </button>
               );
             })}
@@ -381,14 +388,14 @@ export function DiamondCatalog() {
 
           <Link
             href="/ranking"
-            className="lg:col-span-4 rounded-xl bg-[#0D1017] border border-white/[0.09] hover:border-[#FF2A4B]/60 px-4 py-3.5 flex items-center justify-between gap-3 transition-colors group"
+            className="lg:col-span-4 rounded-xl bg-[#0D1017] border border-white/[0.09] hover:border-[#E5B23A]/60 px-4 py-3.5 flex items-center justify-between gap-3 transition-colors group"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="h-9 w-9 rounded-lg bg-[#FF2A4B]/15 border border-[#FF2A4B]/35 flex items-center justify-center text-[#FF2A4B] shrink-0">
+              <div className="h-9 w-9 rounded-lg bg-[#E5B23A]/15 border border-[#E5B23A]/35 flex items-center justify-center text-[#E5B23A] shrink-0">
                 <Trophy className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <p className="font-display text-[10px] font-black uppercase tracking-wider text-[#FF2A4B]">
+                <p className="font-display text-[10px] font-black uppercase tracking-wider text-[#E5B23A]">
                   RANKING REAL DE COMPRAS
                 </p>
                 <p className="text-xs font-bold text-white leading-snug">
@@ -396,7 +403,7 @@ export function DiamondCatalog() {
                 </p>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#FF2A4B] transition-colors shrink-0" />
+            <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#E5B23A] transition-colors shrink-0" />
           </Link>
         </div>
 
@@ -439,13 +446,13 @@ export function DiamondCatalog() {
             <div
               className={`rounded-xl p-4 border flex items-start gap-3 ${
                 mode === "primera"
-                  ? "bg-[#FF2A4B]/10 border-[#FF2A4B]/45"
+                  ? "bg-[#E5B23A]/10 border-[#E5B23A]/45"
                   : "bg-[#111520] border-white/[0.08]"
               }`}
             >
               <ShieldAlert
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  mode === "primera" ? "text-[#FF2A4B]" : "text-slate-300"
+                  mode === "primera" ? "text-[#E5B23A]" : "text-slate-300"
                 }`}
               />
               <div className="text-xs leading-relaxed space-y-0.5">
@@ -503,7 +510,7 @@ export function DiamondCatalog() {
                 {passItems.length > 0 && (
                   <div className="space-y-4 pt-2">
                     <div className="flex items-center gap-2 font-display text-xs font-black uppercase tracking-[0.14em] text-slate-300">
-                      <Crown className="w-4 h-4 text-[#FF2A4B]" />
+                      <Crown className="w-4 h-4 text-[#E5B23A]" />
                       <span>PASE BOOYAH Y TARJETAS</span>
                     </div>
 
@@ -520,8 +527,8 @@ export function DiamondCatalog() {
                         }}
                         className={`relative rounded-xl p-5 cursor-pointer transition-all border ${
                           (cart[featuredPass.id] ?? 0) > 0
-                            ? "border-[#FF2A4B] bg-[#141824]"
-                            : "border-white/[0.09] hover:border-[#FF2A4B]/65 bg-[#0D1017]"
+                            ? "border-[#E5B23A] bg-[#141824]"
+                            : "border-white/[0.09] hover:border-[#E5B23A]/65 bg-[#0D1017]"
                         } ${
                           animatingId === featuredPass.id
                             ? "animate-buy-pulse"
@@ -582,7 +589,7 @@ export function DiamondCatalog() {
                                 handleAnimatedAdd(featuredPass.id);
                               }}
                               aria-label="Agregar Pase Booyah"
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF2A4B] hover:bg-[#FF4260] active:scale-95 text-white px-4 py-2 font-display text-xs font-black uppercase tracking-wider transition-all cursor-pointer shrink-0"
+                              className="btn-buy-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-display text-xs font-black uppercase tracking-wider cursor-pointer shrink-0"
                             >
                               <Plus className="w-4 h-4 stroke-[3]" />
                               {(cart[featuredPass.id] ?? 0) > 0
@@ -606,7 +613,7 @@ export function DiamondCatalog() {
           </div>
 
           {/* RIGHT 4 COLS: STICKY ORDER SUMMARY WITH LIVE PAGOSTORE SAVINGS */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-20">
+          <aside className="lg:col-span-4 lg:sticky lg:top-[84px]">
             <div className="rounded-2xl bg-[#0D1017] border border-white/[0.09] p-5 space-y-5 shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
                 <div>
@@ -629,14 +636,14 @@ export function DiamondCatalog() {
               </div>
 
               {limitNotice && (
-                <div className="rounded-lg bg-[#FF2A4B]/12 border border-[#FF2A4B]/40 px-3 py-2 text-[11px] font-bold text-[#FF2A4B]">
+                <div className="rounded-lg bg-[#E5B23A]/12 border border-[#E5B23A]/40 px-3 py-2 text-[11px] font-bold text-[#E5B23A]">
                   {limitNotice}
                 </div>
               )}
 
               {cartEntries.length === 0 ? (
                 <div className="py-6 text-center space-y-2.5">
-                  <div className="mx-auto h-12 w-12 rounded-xl bg-[#141824] border border-white/[0.08] flex items-center justify-center text-[#FF2A4B]">
+                  <div className="mx-auto h-12 w-12 rounded-xl bg-[#141824] border border-white/[0.08] flex items-center justify-center text-[#E5B23A]">
                     <ShoppingBag className="w-5 h-5" />
                   </div>
                   <p className="font-display text-sm font-black uppercase text-white">
@@ -658,7 +665,7 @@ export function DiamondCatalog() {
                         <p className="text-xs font-bold text-white truncate">
                           {item.title}
                         </p>
-                        <p className="font-display text-xs font-extrabold text-[#FF2A4B] tabular-nums">
+                        <p className="font-display text-xs font-extrabold text-[#E5B23A] tabular-nums">
                           {formatSoles(item.pricePen * qty)}
                         </p>
                       </div>
@@ -682,7 +689,7 @@ export function DiamondCatalog() {
                           }
                           onClick={() => handleAnimatedAdd(item.id)}
                           aria-label={`Agregar ${item.title}`}
-                          className="h-6 w-6 rounded-md bg-[#FF2A4B] disabled:opacity-35 disabled:cursor-not-allowed text-white flex items-center justify-center cursor-pointer"
+                          className="h-6 w-6 rounded-md bg-[#E5B23A] disabled:opacity-35 disabled:cursor-not-allowed text-[#06070A] flex items-center justify-center cursor-pointer"
                         >
                           <Plus className="w-3 h-3 stroke-[3]" />
                         </button>
@@ -772,7 +779,7 @@ export function DiamondCatalog() {
                       className="rounded-lg bg-[#06070A] border border-white/[0.08] px-3 py-2.5"
                     >
                       <p className="font-display text-xs font-black text-white flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#FF2A4B]" />
+                        <span className="h-2 w-2 rounded-full bg-[#E5B23A]" />
                         {pm.name}
                       </p>
                       <p className="text-[10px] font-medium text-slate-500 mt-0.5 leading-snug">
@@ -793,7 +800,7 @@ export function DiamondCatalog() {
                     key={t.label}
                     className="rounded-lg bg-[#06070A] border border-white/[0.06] py-2 px-1 flex flex-col items-center gap-1"
                   >
-                    <t.icon className="w-3.5 h-3.5 text-[#FF2A4B]" />
+                    <t.icon className="w-3.5 h-3.5 text-[#E5B23A]" />
                     <span className="text-[10px] font-bold text-slate-300">
                       {t.label}
                     </span>
@@ -833,7 +840,7 @@ export function DiamondCatalog() {
                   <th className="py-3.5 px-4 text-right">PagoStore Oficial</th>
                   <th className="py-3.5 px-4 text-right">Kacherito Normal</th>
                   <th className="py-3.5 px-4 text-right">Ahorro Normal</th>
-                  <th className="py-3.5 px-4 text-right text-[#FF2A4B]">
+                  <th className="py-3.5 px-4 text-right text-[#E5B23A]">
                     1ra Recarga (Previa ID)
                   </th>
                   <th className="py-3.5 px-6 text-right text-emerald-400">
@@ -862,7 +869,7 @@ export function DiamondCatalog() {
                       <td className="py-3.5 px-4 text-right font-bold text-emerald-400 tabular-nums">
                         -{formatSoles(saveReg)}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-display font-black text-[#FF2A4B] tabular-nums">
+                      <td className="py-3.5 px-4 text-right font-display font-black text-[#E5B23A] tabular-nums">
                         {formatSoles(row.primera)}
                       </td>
                       <td className="py-3.5 px-6 text-right">
@@ -904,8 +911,8 @@ export function DiamondCatalog() {
                         {formatSoles(row.regular)}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-[#FF2A4B]/10 border border-[#FF2A4B]/30 p-2">
-                      <p className="text-[10px] text-[#FF2A4B] font-bold">
+                    <div className="rounded-lg bg-[#E5B23A]/10 border border-[#E5B23A]/35 p-2">
+                      <p className="text-[10px] text-[#E5B23A] font-bold">
                         1ra Recarga
                       </p>
                       <p className="font-display font-black text-white tabular-nums">
@@ -920,13 +927,13 @@ export function DiamondCatalog() {
         </div>
       </div>
 
-      {/* STICKY MOBILE BOTTOM CART BAR */}
+      {/* STICKY MOBILE CART BAR — Docks cleanly right above the fixed 64px bottom navigation bar */}
       {totalCount > 0 && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0A0C12]/98 backdrop-blur-xl border-t border-[#FF2A4B]/50 px-4 py-3 shadow-[0_-12px_32px_rgba(0,0,0,0.85)]">
-          <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
+        <div className="lg:hidden fixed bottom-16 inset-x-0 z-40 bg-[#0D1017]/98 backdrop-blur-xl border-t border-[#E5B23A]/55 px-4 py-2.5 shadow-[0_-10px_28px_rgba(0,0,0,0.75)]">
+          <div className="max-w-lg mx-auto flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-slate-400">
-                {totalCount} {totalCount === 1 ? "paquete" : "paquetes"}
+              <p className="text-[11px] font-bold text-slate-400 truncate">
+                {totalCount}/{MAX_CART_TOTAL_ITEMS} ítems
                 {totalSavingsPen > 0 && (
                   <span className="text-emerald-400 font-extrabold">
                     {" "}
@@ -934,7 +941,7 @@ export function DiamondCatalog() {
                   </span>
                 )}
               </p>
-              <p className="font-display text-xl font-black text-white leading-tight tabular-nums">
+              <p className="font-display text-lg font-black text-white leading-tight tabular-nums">
                 {formatSoles(totalPen)}
               </p>
             </div>

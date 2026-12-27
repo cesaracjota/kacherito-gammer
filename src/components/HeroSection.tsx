@@ -31,8 +31,8 @@ export function HeroSection() {
             {/* Left Bold Headline & Value Proposition */}
             <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FF2A4B]/15 border border-[#FF2A4B]/40 px-2.5 py-1 text-[#FF2A4B] uppercase tracking-wider text-[11px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A4B]" />
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#E5B23A]/15 border border-[#E5B23A]/40 px-2.5 py-1 text-[#E5B23A] uppercase tracking-wider text-[11px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E5B23A]" />
                   Free Fire · Arequipa y Todo el Perú
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/12 border border-emerald-500/35 px-2.5 py-1 text-emerald-400 text-[11px]">
@@ -47,7 +47,7 @@ export function HeroSection() {
               <div className="space-y-3">
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-black uppercase tracking-tight leading-[1.04] text-white">
                   CON{" "}
-                  <span className="text-[#FF2A4B]">KACHERITO GAMMER</span>{" "}
+                  <span className="text-[#E5B23A]">KACHERITO GAMMER</span>{" "}
                   RECARGAS Y TU EVOLUTIVA LA SACAS A LA PRIMERA
                 </h1>
                 <p className="text-sm sm:text-base font-medium text-slate-300 max-w-2xl leading-relaxed">
@@ -64,11 +64,11 @@ export function HeroSection() {
               {/* Bold Trust Strip */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-slate-200">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#FF2A4B]" />
+                  <ShieldCheck className="w-4 h-4 text-[#E5B23A]" />
                   Previa consulta de ID
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#FF2A4B]" />
+                  <Clock className="w-4 h-4 text-[#E5B23A]" />
                   Entrega en 1–2 min
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -80,9 +80,9 @@ export function HeroSection() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/ranking"
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white hover:text-[#FF2A4B] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white hover:text-[#E5B23A] transition-colors"
                 >
-                  <Trophy className="w-4 h-4 text-[#FF2A4B]" />
+                  <Trophy className="w-4 h-4 text-[#E5B23A]" />
                   Ver Top Recargadores
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -100,7 +100,7 @@ export function HeroSection() {
             <div className="hidden lg:flex lg:col-span-4 justify-end">
               <div className="w-72 rounded-xl bg-[#0B0E15]/95 border border-white/12 p-4 space-y-3.5 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
-                  <span className="font-display text-[11px] font-black uppercase tracking-wider text-[#FF2A4B]">
+                  <span className="font-display text-[11px] font-black uppercase tracking-wider text-[#E5B23A]">
                     PROMO ESTRELLA · 1RA RECARGA
                   </span>
                 </div>

@@ -28,7 +28,7 @@ export function JsonLdSchema() {
       "Tienda peruana especializada en recargas de diamantes Free Fire, Pase Booyah, tarjetas semanales y combos de armas Evolutivas en Arequipa y todo el Perú mediante Yape y BCP.",
     url: SITE_URL,
     image: `${SITE_URL}/images/hero-ff-evo.jpg`,
-    logo: `${SITE_URL}/images/logo-k-red.jpg`,
+    logo: `${SITE_URL}/images/logo-k-gold.jpg`,
     telephone: `+${WHATSAPP_NUMBER}`,
     priceRange: "S/ 2.60 - S/ 128.00",
     currenciesAccepted: "PEN",
